@@ -2,11 +2,12 @@
 
 End-to-end data engineering project built on Databricks using Medallion Architecture.
 
-The pipeline ingests raw retail data from CSV files, processes it through Bronze, Silver and Gold layers, validates data quality and exposes analytics-ready tables for reporting dashboards.
+The pipeline ingests raw CRM and ERP data from CSV files, processes it through Bronze, Silver and Gold layers, validates data quality and exposes analytics-ready tables for reporting dashboards.
 
 Silver layer transformations use Delta Lake `MERGE INTO` operations to support incremental upserts and avoid full table rebuilds.
 
 This approach improves scalability and better reflects production-style data engineering workflows.
+
 ---
 
 ## Architecture
@@ -15,16 +16,16 @@ The project follows the Medallion Architecture pattern:
 
 ```text
 CSV Files
-    ↓
+↓
 Bronze Layer
 (raw ingestion)
-    ↓
+↓
 Silver Layer
 (cleaning and standardization)
-    ↓
+↓
 Gold Layer
 (star schema + analytics tables)
-    ↓
+↓
 Dashboard / Reporting
 ```
 
@@ -65,6 +66,8 @@ The workflow supports task dependency execution and monitoring through Databrick
 ---
 
 ## Dashboard
+
+![Dashboard](analytics/Dashboard%20screen.png)
 
 The dashboard presents:
 - total revenue
@@ -136,16 +139,26 @@ WHERE c.customer_key IS NULL;
 
 ```text
 ├── notebooks/
-│   ├── 01_bronze_ingestion
-│   ├── 02_silver_transformations
-│   ├── 03_gold_marts
-│   ├── 04_data_quality_checks
-│   └── 05_analytics_reporting
+│   ├── 00_create_schemas.ipynb
+│   ├── 01_bronze_ingestion.ipynb
+│   ├── 02_silver_transformation.ipynb
+│   ├── 03_gold_marts.ipynb
+│   ├── 04_data_quality_checks.ipynb
+│   └── 05_analytics_reporting.ipynb
 │
-├── dashboards/
+├── data/
+│   ├── source_crm/
+│   └── source_erp/
+│
+├── analytics/
+│   └── Dashboard screen.png
 │
 ├── architecture/
+│   ├── data mart.jpg
+│   ├── integration_model.jpg
+│   └── sql_database_vis.jpg
 │
+├── LICENSE
 └── README.md
 ```
 
